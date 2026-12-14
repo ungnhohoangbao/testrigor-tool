@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestRigor execution</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <p class="eyebrow">TestRigor</p>
+  <h1>Một lần chạy</h1>
+  <p class="lede">Chỉ cần token và link execution. Tool tách suite, case, rồi lấy <code>flowUuid</code> và <code>taskId</code>.</p>
+  <form id="fetch-form">
+    <label>personal-access-token
+      <input id="token" type="password" autocomplete="off" required>
+    </label>
+    <label>Link execution
+      <input id="executionUrl" type="text" required spellcheck="false" placeholder="https://app.testrigor.com/test-suites/.../test-cases/.../executions/...">
+    </label>
+    <p id="resolved" class="resolved"></p>
+    <label class="check">
+      <input id="includeScreenshots" type="checkbox" checked>
+      Kèm URL ảnh
+    </label>
+    <button type="submit" id="call">Gọi API và lưu</button>
+  </form>
+  <div class="divider"></div>
+  <label>Bản đã lưu trong trình duyệt
+    <select id="saved"></select>
+  </label>
+  <button type="button" class="ghost" id="open-saved">Mở</button>
+  <button type="button" class="ghost" id="reset-saved">Reset</button>
+  <p id="status" class="status" role="status"></p>
+</aside>
+<main>
+  <div id="empty">
+    <p class="eyebrow">Chưa có dữ liệu</p>
+    <h2>Gọi API để tải một lần chạy.</h2>
+    <p>Script, từng trang step và danh sách lỗi đọc riêng. Ảnh chỉ tải khi bạn mở step.</p>
+  </div>
+  <div id="viewer" hidden>
+    <div class="toolbar">
+      <nav class="tabs" role="tablist">
+        <button type="button" id="tab-script" aria-selected="true">Script</button>
+        <button type="button" id="tab-steps" aria-selected="false">Steps</button>
+        <button type="button" id="tab-errors" aria-selected="false">Lỗi</button>
+      </nav>
+      <p id="meta"></p>
+    </div>
+    <div id="view-script"></div>
+    <div id="view-steps" hidden></div>
+    <div id="view-errors" hidden></div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
